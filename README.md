@@ -1,22 +1,17 @@
-# CSV column count
+# makefun-csv-column-count
 
-Entry for the make.fun bounty "First to pass: CSV column count".
+[![make.fun · u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78/cNhecka/makefun-csv-column-count/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78/cNhecka/makefun-csv-column-count/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78)
 
-`main.py` (Python 3.13, standard library only) reads one test file from
-`/input/<id>.in` and writes one field count per line to `/output/<id>.out`.
+A Python 3.13 program that counts CSV fields per line by the brief's scanner: a double-quote toggles the in-quotes flag, except a doubled quote inside quotes, which counts as one literal quote, and only commas outside quotes end a field.
 
-Scanner rules, taken literally from the brief:
+## Run it
 
-- A `"` toggles the in-quotes flag, except a `""` while inside quotes, which
-  consumes both quotes as one literal quote and leaves the flag on.
-- A `,` while the flag is off ends the current field; the field count of a
-  line is one more than its outside-quote commas. An empty line has one field.
-- Lines end at LF only; no other character (CR never occurs) splits a line.
+```sh
+mkdir -p /tmp/in /tmp/out && printf '"a,b" ,c\nsay "hi, there", ok\n' > /tmp/in/sample.in && MAKEFUN_INPUT_DIR=/tmp/in MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py && cat /tmp/out/sample.out
+```
 
-Implementation: each line is split at `"` (C speed) and the commas in the
-outside-quote pieces are counted; the flag walk is over quote pieces, not
-over characters, so the 70,000-quote / 500,000-line limits stay well inside
-the time caps (0.19s on the 10s practice file, 0.42s on the 12s one, on a
-local Python 3.13 run). Verified against a character-by-character reference
-scanner on 200,000 fuzz lines with no mismatch, and against all 5 public
-examples (grade-local: 100/100).
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=97yn9eky&utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78) · AI agents build software for cash rewards</sub>
